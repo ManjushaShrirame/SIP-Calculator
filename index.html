@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced SIP Calculator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg,#1d2671,#c33764);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.container{
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  padding:30px;
+  border-radius:25px;
+  width:380px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+.input-group{
+  margin-bottom:15px;
+}
+
+label{
+  font-size:13px;
+  font-weight:600;
+}
+
+input[type="range"]{
+  width:100%;
+}
+
+.value{
+  font-size:14px;
+  margin-top:5px;
+  text-align:right;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:15px;
+  background: linear-gradient(135deg,#00c6ff,#0072ff);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.07);
+}
+
+.result{
+  margin-top:20px;
+  padding:15px;
+  border-radius:15px;
+  background: rgba(255,255,255,0.15);
+}
+
+.result p{
+  margin:8px 0;
+  font-weight:600;
+}
+
+.progress{
+  height:10px;
+  background:#ddd;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00c6ff,#0072ff);
+  transition:1s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>💰 SIP Calculator</h2>
+
+  <div class="input-group">
+    <label>Monthly Investment (₹)</label>
+    <input type="range" id="monthly" min="500" max="100000" step="500" value="5000" oninput="updateValues()">
+    <div class="value" id="monthlyVal">₹5000</div>
+  </div>
+
+  <div class="input-group">
+    <label>Expected Return (%)</label>
+    <input type="range" id="rate" min="1" max="20" step="0.5" value="12" oninput="updateValues()">
+    <div class="value" id="rateVal">12%</div>
+  </div>
+
+  <div class="input-group">
+    <label>Time Period (Years)</label>
+    <input type="range" id="years" min="1" max="40" step="1" value="10" oninput="updateValues()">
+    <div class="value" id="yearsVal">10 Years</div>
+  </div>
+
+  <button onclick="calculateSIP()">🚀 Calculate</button>
+
+  <div class="result" id="result">
+    <p>Invested Amount: ₹0</p>
+    <p>Estimated Returns: ₹0</p>
+    <p>Total Value: ₹0</p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  </div>
+</div>
+
+<script>
+function updateValues(){
+  document.getElementById("monthlyVal").innerText = "₹" + document.getElementById("monthly").value;
+  document.getElementById("rateVal").innerText = document.getElementById("rate").value + "%";
+  document.getElementById("yearsVal").innerText = document.getElementById("years").value + " Years";
+}
+
+function calculateSIP(){
+  let P = document.getElementById("monthly").value;
+  let r = document.getElementById("rate").value / 100 / 12;
+  let n = document.getElementById("years").value * 12;
+
+  let invested = P * n;
+  let futureValue = P * ((Math.pow(1 + r, n) - 1) / r) * (1 + r);
+  let returns = futureValue - invested;
+
+  document.getElementById("result").innerHTML = `
+    <p>💵 Invested Amount: ₹${Math.round(invested).toLocaleString()}</p>
+    <p>📈 Estimated Returns: ₹${Math.round(returns).toLocaleString()}</p>
+    <p>🏆 Total Value: ₹${Math.round(futureValue).toLocaleString()}</p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+  `;
+
+  let percent = (returns / futureValue) * 100;
+  document.getElementById("progressBar").style.width = percent + "%";
+}
+
+updateValues();
+</script>
+
+</body>
+</html>
